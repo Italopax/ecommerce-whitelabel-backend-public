@@ -1,0 +1,40 @@
+testes
+
+melhorias
+- validar no middleware auth para usar o userId ou adminId dependendo do serviço
+- middleware de validação da existencia do user ou admin do id da session
+- adicionar um campo jsonb para os produtos, nele o admin poderia adicionar informações extras que poderiam ser exibidas na página do produto
+- ajuste para que um admin poder editar outros admins
+- middleware de validar o input das rotas com base em um schema (zod)
+- forma de importação para o container do inversify
+- refatorar as funçoes de repository para o padrão usado passando o objeto options (exemplo: order e orderItem)
+   - o objeto deve ter um valor default {}
+- revisar controllers para dar preferencia a pegar os id como parametro (em edição e deleção)
+- criar mais alias para importações e usa-las
+- validar tipagem dos inputs e passagem de DTOs entre services
+- rate-limit e timeout
+- evitar chamar um repository em um service de contexto diferente
+- usar transaction para caso de rollback
+- filtros nos gets
+- ter funções em todos os services de get daquele contexto recebendo um atributo de options para detalhes da query
+- função de validação dos dados de criaçao ou update nos services ser genérica
+- sempre buscar shippingCost das configurações
+- soft delete serem por where generico
+- user session invés de _session
+- mudar Promise.all para Promise.allSettled
+- verificações para que um usuário não possa verificar dados (pedido, endereço ou dados de conta) de outro usuário
+- criação de produtos não permitir campo valor ser string
+- ter uma função nas entidades para que os valores já saiam da camada de repository como numeros apesar de serem salvos como string
+- ter um campo no Session para indicar que o usuário já foi verificado, se for true, a função não verifica se os dados do usuário batem com a informação buscada
+- verificar se apenas os dados necessários estão sendo enviados nas requests
+- status retornados nas rotas
+- ter services de store e de admin para evitar misturar contextos diferentes
+- ajustar o acoplamento do supabase no storage (fazer acl - Anti-Corruption Layer)
+   - organizar lugar onde fica os mecanismos - supabase
+- separar dto para criação no banco dos de input das rotas
+- migration criarção de admin
+- alterar o fluxo de recuperação de senha para admin e user
+   - chegar um link no email
+- quando não houver um bucket, ele deve ser criado automaticamente
+
+nodemon funcional

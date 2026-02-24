@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres
+    container_name: "ecommerce-database"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: "ecommerce"
+    ports:
+      - 5433:5432
+    volumes:
+      - ecommerce-database:/var/lib/postgresql
+
+volumes:
+  ecommerce-database:

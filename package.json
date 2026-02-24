@@ -1,0 +1,51 @@
+{
+  "name": "notify-location-backend",
+  "version": "1.0.0",
+  "main": "app.js",
+  "repository": "git@github.com:Italopax/notify-location-backend.git",
+  "author": "Italo Paixão Gomes <italopaxg@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start:store": "tsx src/store/app.ts",
+    "start:admin": "tsx src/admin/app.ts",
+    "start:dev-store": "nodemon --watch src --exec tsx src/store/app.ts",
+    "start:dev-admin": "nodemon --watch src --exec tsx src/admin/app.ts",
+    "build": "tsc",
+    "lint": "eslint \"src/**/*.{ts,tsx}\" --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
+    "create:migration": "npx typeorm migration:create ./src/shared/database/migrations/$npm_config_name"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.1",
+    "amqplib": "^0.10.9",
+    "cors": "^2.8.5",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "helmet": "^8.1.0",
+    "http-status": "^2.1.0",
+    "inversify-express-utils": "^6.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^7.0.9",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.27"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.8",
+    "@types/cors": "^2.8.19",
+    "@types/crypto-js": "^4.2.2",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.6.2",
+    "@types/nodemailer": "^7.0.2",
+    "@typescript-eslint/eslint-plugin": "^6.5.0",
+    "@typescript-eslint/parser": "^6.5.0",
+    "eslint": "^8.44.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "nodemon": "^3.1.10",
+    "prettier": "^2.8.8",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
